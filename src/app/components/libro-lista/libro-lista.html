@@ -1,0 +1,46 @@
+<div class="container">
+  <h2>Gestión de Libros - Biblioteca</h2>
+  
+  <button class="btn btn-primary" (click)="nuevoLibro()">
+    Agregar Nuevo Libro
+  </button>
+
+  <div *ngIf="cargando" class="loading">
+    Cargando libros...
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <table *ngIf="!cargando && libros.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Año de Publicación</th>
+        <th>Género</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let libro of libros">
+        <td>{{ libro.id }}</td>
+        <td>{{ libro.titulo }}</td>
+        <td>{{ libro.autor }}</td>
+        <td>{{ libro.anio }}</td>
+        <td>{{ libro.genero }}</td>
+        <td class="acciones">
+          <button class="btn btn-info" (click)="verDetalle(libro.id!)">Ver</button>
+          <button class="btn btn-warning" (click)="editarLibro(libro.id!)">Editar</button>
+          <button class="btn btn-danger" (click)="eliminarLibro(libro.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!cargando && libros.length === 0" class="no-data">
+    No hay libros registrados
+  </div>
+</div>
